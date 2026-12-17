@@ -122,6 +122,8 @@ All `Certificate` resources are deployed in namespace `openshift-image-registry`
 The dictionary keys are used as `metadata.name` and `spec.secretName` for the resulting `Certificate` resources.
 The dictionary values are then directly directly merged into the mostly empty `Certificate` resources.
 
+NOTE: On OpenShift 4.22 and newer, the component deploys an additional `NetworkPolicy` which allows access to cert-manager acme-solver pods, if any cert-manager certificates are deployed through this parameter.
+
 == `pruning`
 
 [horizontal]
@@ -197,6 +199,16 @@ parameters:
           requests:
             storage: 100Gi
 ----
+
+== `openshiftVersion`
+
+[horizontal]
+type:: object
+default:: https://github.com/appuio/component-openshift4-registry/blob/master/class/defaults.yml[See `class/defaults.yml`]
+
+The component uses this parameter to conditionally deploy resources based on the specified OpenShift version.
+
+TIP: We recommend setting this parameter to `${dynamic_facts:openshiftVersion}` in the hierarchy.
 
 == Example
 

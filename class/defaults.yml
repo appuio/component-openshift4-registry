@@ -22,3 +22,6 @@ parameters:
     secrets: {}
     cert_manager_certs: {}
     pvc: {}
+    openshiftVersion:
+      Major: "4"
+      Minor: "22"

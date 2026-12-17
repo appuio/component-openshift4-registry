@@ -1,4 +1,10 @@
 parameters:
+  kapitan:
+    dependencies:
+      - type: https
+        source: https://raw.githubusercontent.com/projectsyn/component-cert-manager/v2.2.0/lib/cert-manager.libsonnet
+        output_path: vendor/lib/cert-manager.libsonnet
+
   openshift4_registry:
     config:
       replicas: 1
@@ -13,3 +19,16 @@ parameters:
         resources:
           requests:
             storage: 100Gi
+
+    cert_manager_certs:
+      registry-route-tls:
+        spec:
+          dnsNames:
+            - registry.cluster.example.org
+          issuerRef:
+            name: letsencrypt-staging
+            kind: ClusterIssuer
+
+    openshiftVersion:
+      Major: "4"
+      Minor: "21"

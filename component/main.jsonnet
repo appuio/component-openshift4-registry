@@ -104,6 +104,8 @@ local pvc =
     tls.secrets,
   [if std.length(tls.certs) > 0 then '30_cert_manager_certs']:
     tls.certs,
+  [if std.length(tls.acme_solver_netpol) > 0 then '30_acme_solver_netpol']:
+    tls.acme_solver_netpol,
   [if pvc != null then '40_registry_pvc']:
     pvc,
 }
