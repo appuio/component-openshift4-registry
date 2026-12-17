@@ -54,7 +54,40 @@ local certs = std.filter(
   ]
 );
 
+local ocpVersion = {
+  major: std.parseInt(params.openshiftVersion.Major),
+  minor: std.parseInt(params.openshiftVersion.Minor),
+};
+// For OCP 4.22 and newer, we need a network policy which allows traffic from
+// the ingress to the acme-challenge pods.
+local acme_solver_netpol = if
+  (ocpVersion.major > 4 || ocpVersion.minor >= 22)
+  && std.length(certs) > 0
+then [
+  kube.NetworkPolicy('appuio-image-registry-acme-solver') {
+    spec: {
+      ingress: [
+        {
+          ports: [
+            {
+              protocol: 'TCP',
+              port: 8089,
+            },
+          ],
+        },
+      ],
+      podSelector: {
+        matchLabels: {
+          'acme.cert-manager.io/http01-solver': 'true',
+        },
+      },
+      policyTypes: [ 'Ingress' ],
+    },
+  },
+] else [];
+
 {
   certs: certs,
   secrets: secrets,
+  acme_solver_netpol: acme_solver_netpol,
 }
